@@ -19,6 +19,8 @@
   <remove-project name="platform/system/bpf" />
   <remove-project name="platform/system/memory/libdmabufheap" />
   <remove-project name="platform/system/memory/libion" />
+  <remove-project name="platform/bootable/recovery" />
+  <remove-project name="platform/system/update_engine" />
   <remove-project name="platform/system/sepolicy" />
 
   <project path="build/make" name="android_build" groups="pdk,sysui-studio" remote="staging">
@@ -47,6 +49,8 @@
   <project path="system/bpf" name="android_system_bpf" groups="pdk" remote="staging" />
   <project path="system/memory/libdmabufheap" name="android_system_memory_libdmabufheap" groups="pdk" remote="staging" />
   <project path="system/memory/libion" name="android_system_memory_libion" groups="pdk" remote="staging" />
+  <project path="bootable/recovery" name="android_bootable_recovery" groups="pdk" remote="staging" />
+  <project path="system/update_engine" name="android_system_update_engine" groups="pdk" remote="staging" />
   <project path="system/sepolicy" name="android_system_sepolicy" groups="pdk" remote="staging" />
 
   <project path="vendor/lineage" name="android_vendor_lineage" remote="staging" />
