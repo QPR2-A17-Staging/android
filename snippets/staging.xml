@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <remote name="staging"
+          fetch="https://github.com/QPR2-A17-Staging"
+          revision="refs/heads/qpr2-a17" />
+
+  <remote name="lineage"
+          fetch="https://github.com/LineageOS"
+          revision="refs/heads/lineage-24.0" />
+
+  <remove-project name="platform/build" />
+  <remove-project name="platform/build/blueprint" />
+  <remove-project name="platform/build/soong" />
+  <remove-project name="platform/frameworks/av" />
+  <remove-project name="platform/frameworks/native" />
+  <remove-project name="platform/packages/apps/Settings" />
+  <remove-project name="platform/packages/modules/Connectivity" />
+  <remove-project name="platform/system/bpf" />
+  <remove-project name="platform/system/memory/libdmabufheap" />
+  <remove-project name="platform/system/memory/libion" />
+  <remove-project name="platform/system/sepolicy" />
+
+  <project path="build/make" name="android_build" groups="pdk,sysui-studio" remote="staging">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/blueprint" name="android_build_blueprint" groups="pdk,tradefed" remote="staging" />
+  <project path="build/soong" name="android_build_soong" groups="pdk,tradefed,sysui-studio" remote="staging">
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+
+  <project path="frameworks/av" name="android_frameworks_av" groups="pdk" remote="staging" />
+  <project path="frameworks/native" name="android_frameworks_native" groups="pdk" remote="staging" />
+
+  <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="staging" />
+
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs" remote="staging" />
+  <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" groups="pdk-cw-fs,pdk-fs" remote="staging" />
+  <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="staging" />
+
+  <project path="system/bpf" name="android_system_bpf" groups="pdk" remote="staging" />
+  <project path="system/memory/libdmabufheap" name="android_system_memory_libdmabufheap" groups="pdk" remote="staging" />
+  <project path="system/memory/libion" name="android_system_memory_libion" groups="pdk" remote="staging" />
+  <project path="system/sepolicy" name="android_system_sepolicy" groups="pdk" remote="staging" />
+
+  <project path="vendor/lineage" name="android_vendor_lineage" remote="staging" />
+
+  <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="lineage" />
+  <project path="hardware/google/pixel" name="android_hardware_google_pixel" remote="lineage" />
+  <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="lineage" />
+  <project path="external/tinyxml" name="platform/external/tinyxml" groups="pdk" remote="aosp" revision="refs/tags/android-11.0.0_r46" />
+  <project path="prebuilts/tools-lineage" name="android_prebuilts_tools-lineage" remote="lineage" clone-depth="1" />
+  <project path="prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" remote="aosp" revision="main-kernel-2025" clone-depth="1" />
+
+</manifest>
