@@ -16,6 +16,10 @@
   <remove-project name="platform/system/core" />
   <remove-project name="platform/frameworks/av" />
   <remove-project name="platform/frameworks/native" />
+  <remove-project name="platform/external/e2fsprogs" />
+  <remove-project name="platform/external/gptfdisk" />
+  <remove-project name="platform/external/mksh" />
+  <remove-project name="platform/packages/apps/Calendar" />
   <remove-project name="platform/packages/apps/DeskClock" />
   <remove-project name="platform/packages/apps/Settings" />
   <remove-project name="platform/packages/modules/Connectivity" />
@@ -77,5 +81,9 @@
   <project path="packages/apps/Glimpse" name="android_packages_apps_Glimpse" remote="lineage" />
   <project path="packages/apps/Jelly" name="android_packages_apps_Jelly" remote="lineage" />
   <project path="packages/apps/Recorder" name="android_packages_apps_Recorder" remote="lineage" />
-  <project path="packages/apps/Twelve" name="android_packages_apps_Twelve" remote="lineage" />
+  <project path="packages/apps/Twelve" name="android_packages_apps_Twelve" remote="staging" />
+
+  <project path="external/e2fsprogs" name="android_external_e2fsprogs" remote="lineage" />
+  <project path="external/gptfdisk" name="android_external_gptfdisk" remote="lineage" />
+  <project path="external/mksh" name="android_external_mksh" remote="lineage" />
 </manifest>
